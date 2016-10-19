@@ -16,5 +16,11 @@ The database has the following tables and views:
 
 `CREATE VIEW laundryIconView AS SELECT icon.url AS url, icon.name AS name, icon.description AS description, GROUP_CONCAT(tags.name) AS tags FROM laundryIcons AS icon JOIN iconTags ON icon.id = iconTags.iconID JOIN tags ON iconTags.tagID = tags.id GROUP BY icon.id;`
 
+`CREATE TABLE Recipes (id INT PRIMARY KEY, title VARCHAR(255), author VARCHAR(255), text VARCHAR(3000));`
+
+`CREATE TABLE Ingredients (id INT PRIMARY KEY, name VARCHAR(255));`
+
+`CREATE TABLE recipes_ingredients (recipe_id INT, ingredient_id INT, amount VARCHAR(255));`
+
 ## Database distribution
 We will add the database file to this repo soon.
