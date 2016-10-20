@@ -22,5 +22,7 @@ The database has the following tables and views:
 
 `CREATE TABLE recipes_ingredients (recipe_id INT, ingredient_id INT, amount VARCHAR(255));`
 
+`CREATE VIEW RecipeView AS SELECT title, author, text, GROUP_CONCAT(name), GROUP_CONCAT(amount) FROM recipes_ingredients JOIN Recipes ON recipe_id = Recipes.id JOIN Ingredients ON ingredient_id = Ingredients.id GROUP BY title;`
+
 ## Database distribution
 We will add the database file to this repo soon.
