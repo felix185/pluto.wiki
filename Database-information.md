@@ -30,5 +30,19 @@ The database has the following tables and views:
 )
  GROUP BY id;`
 
+## Recipe Search Query
+`SELECT * FROM Recipes
+WHERE NOT EXISTS
+(
+	SELECT * FROM recipes_ingredients LEFT JOIN
+		(
+		SELECT name AS ingredientName, id AS ingredientId FROM Ingredients
+		WHERE name IN (<LIST OF INGREDIENTS TO SEARCH>)
+		)
+	ON ingredientId = recipes_ingredients.ingredient_id
+	WHERE ingredientName IS NULL 
+	AND Recipes.id = recipes_ingredients.recipe_id
+);`
+
 ## Database distribution
 We will add the database file to this repo soon.
