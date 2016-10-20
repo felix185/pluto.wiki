@@ -22,7 +22,13 @@ The database has the following tables and views:
 
 `CREATE TABLE recipes_ingredients (recipe_id INT, ingredient_id INT, amount VARCHAR(255));`
 
-`CREATE VIEW RecipeView AS SELECT title, author, text, GROUP_CONCAT(name), GROUP_CONCAT(amount) FROM recipes_ingredients JOIN Recipes ON recipe_id = Recipes.id JOIN Ingredients ON ingredient_id = Ingredients.id GROUP BY title;`
+`CREATE VIEW RecipeView AS SELECT
+ id, title, author, text, GROUP_CONCAT(ingre, ';') AS ingredients FROM
+ (SELECT Recipes.id AS id, title, author, text, Ingredients.name || ',' || recipes_ingredients.amount AS ingre FROM recipes_ingredients
+ JOIN Recipes ON recipe_id = Recipes.id
+ JOIN Ingredients ON Ingredients.id = ingredient_id
+)
+ GROUP BY id;`
 
 ## Database distribution
 We will add the database file to this repo soon.
