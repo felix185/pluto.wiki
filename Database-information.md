@@ -31,7 +31,7 @@ The database has the following tables and views:
  GROUP BY id;`
 
 ## Recipe Search Query
-`SELECT * FROM Recipes
+`SELECT * FROM RecipeView
 WHERE NOT EXISTS
 (
 	SELECT * FROM recipes_ingredients LEFT JOIN
@@ -41,7 +41,7 @@ WHERE NOT EXISTS
 		)
 	ON ingredientId = recipes_ingredients.ingredient_id
 	WHERE ingredientName IS NULL 
-	AND Recipes.id = recipes_ingredients.recipe_id
+	AND RecipeView.id = recipes_ingredients.recipe_id
 );`
 
 ## Database distribution
